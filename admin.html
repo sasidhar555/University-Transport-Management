@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+     <style>
+      body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: white;
+      transition: smooth;
+      opacity: 0;
+    transition: opacity 0.5s ease-in;
+     }
+      body.loaded {
+    opacity: 1;
+  }
+       .stat-card {
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-icon {
+      font-size: 2rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+    }
+
+    .fs-4 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+    .counter {
+  font-size: 1.8rem;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+}
+
+
+
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  </head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+     <img src="/static/images/logo.png" alt="logo"   width="100"  height="90">    </a>
+    <ul class="nav  justify-content-end">
+     <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_dashboard" >Admin</a>
+     </li>
+     <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false" id="hover">
+            Student
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/add_student" >Add</a></li>
+            <li><a class="dropdown-item" href="/update_student">Update</a></li>
+            <li><a class="dropdown-item" href="/student_view">View</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false">
+            Bus
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/add_bus">Add</a></li>
+            <li><a class="dropdown-item" href="/update_bus">Update</a></li>
+            <li><a class="dropdown-item" href="/busview">View</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false">
+            Notifications
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/admin_notification">Notifications</a></li>
+            <li><a class="dropdown-item" href="/add_notification">Add Notifications</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_message">Message</a>
+     </li>
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_map">Location</a>
+     </li>
+     <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+     </li>
+    </ul>
+    </div>
+    </div>
+</nav>
+<br><br>
+  <div class="container">
+    <h2 class="text-center">Admin Dashboard – Quick Stats</h2>
+<br>
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="card text-bg-primary stat-card text-center">
+          <div class="card-body">
+            <div class="stat-icon">🎓</div>
+            <h5 class="card-title mt-2">Total Students</h5>
+            <p class="fs-4 counter" data-target="{{ total_students }}">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-warning stat-card text-center">
+          <div class="card-body">
+            <div class="stat-icon">🚌</div>
+            <h5 class="card-title mt-2">Total Buses</h5>
+            <p class="fs-4 counter" data-target="{{ total_buses }}">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-success stat-card text-center">
+          <div class="card-body">
+            <div class="stat-icon">👨‍✈️</div>
+            <h5 class="card-title mt-2">Total Drivers</h5>
+            <p class="fs-4 counter" data-target="{{ total_drivers }}">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-info stat-card text-center">
+          <div class="card-body">
+            <div class="stat-icon">📍</div>
+            <h5 class="card-title mt-2">Buses on Route</h5>
+            <p class="fs-4 counter" data-target="{{ buses_on_route }}">0</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+<br><br><br>
+<!--Footer-->
+<div class="container">
+     <footer class="py-3 my-4">
+         <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+             <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li> 
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">About</a></li> 
+         </ul>
+          <p class="text-center text-body-secondary">© 2025 Company, Inc</p>
+             </footer>
+ </div>
+ <script>
+  const counters = document.querySelectorAll('.counter');
+  const speed = 200; // smaller = faster
+
+  counters.forEach(counter => {
+    const animate = () => {
+      const value = +counter.getAttribute('data-target');
+      const data = +counter.innerText;
+
+      const time = value / speed;
+      if (data < value) {
+        counter.innerText = Math.ceil(data + time);
+        setTimeout(animate, 300);
+      } else {
+        counter.innerText = value;
+      }
+    };
+
+    animate();
+  });
+</script>
+
+ <script>
+  window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+  });
+</script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>

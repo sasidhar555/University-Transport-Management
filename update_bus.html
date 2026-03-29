@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view</title>
+     <style>
+      body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: white;
+      transition: smooth;
+      opacity: 0;
+    transition: opacity 0.5s ease-in;
+     }
+      body.loaded {
+    opacity: 1;
+  }
+      .form-container {
+      background: white;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid black;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+
+    }
+    tbody{
+        color: black;
+    }
+       .search-container {
+  text-align: right;
+  margin: 20px;
+}
+
+#searchInput {
+  width: 300px;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 2px solid #007bff;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.3s ease-in-out;
+}
+
+#searchInput:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 5px rgba(0, 91, 187, 0.5);
+}
+    </style>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+     <img src="/static/images/logo.png" alt="logo"   width="100"  height="90">    </a>
+    <ul class="nav  justify-content-end">
+     <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_dashboard">Admin</a>
+     </li>
+     <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false">
+            Student
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/add_student">Add</a></li>
+            <li><a class="dropdown-item" href="/update_student">Update</a></li>
+            <li><a class="dropdown-item" href="/student_view">View</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false">
+            Bus
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/add_bus">Add</a></li>
+            <li><a class="dropdown-item" href="/update_bus">Update</a></li>
+            <li><a class="dropdown-item" href="/busview">View</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+           data-bs-toggle="dropdown" aria-expanded="false">
+            Notifications
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/admin_notification">Notifications</a></li>
+            <li><a class="dropdown-item" href="/add_notification">Add Notifications</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_message">Message</a>
+     </li>
+     <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin_map">Location</a>
+     </li>
+     <li class="nav-item">
+        <a class="nav-link" href="/logout">Logout</a>
+     </li>
+    </ul>
+    </div>
+    </div>
+</nav>
+<div class="search-container">
+  <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search for Bus ID'S...">
+</div>
+<br><br>
+<div class="container mt-5">
+    <center>
+  <h2 class="mb-4">Update or Delete Buses</h2>
+  </center>
+  <div class="table-responsive">
+  <table class="table table-bordered" id="update">
+    <thead class="table-dark">
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Route</th>
+        <th>Bus Number</th>
+        <th>Maximu Seating</th>
+        <th>Minimum Seating</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th>Modify</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for bus in buses %}
+    <tr>
+      <form action="{{ url_for('update_bus') }}" method="POST">
+    <td>
+          {{ bus.id }}
+          <input type="hidden" name="id" value="{{ bus.id }}">
+        </td>
+        <td><input class="form-control" name="name" value="{{ bus.name }}"></td>
+        <td><input class="form-control" name="route" value="{{ bus.route }}"></td>
+        <td><input class="form-control" name="bus_no" value="{{ bus.bus_no }}"></td>
+        <td><input class="form-control" name="maximum_seating" value="{{ bus.maximum_seating }}"></td>
+        <td><input class="form-control" name="minimum_seating" value="{{ bus.minimum_seating }}"></td>
+        <td><input class="form-control" name="contact" value="{{ bus.contact }}"></td>
+        <td><input class="form-control" name="address" value="{{ bus.address }}"></td>
+        <td>
+          <button class="btn btn-warning btn-sm" type="submit">Update</button>
+      </form>
+      <br><br>
+      <form method="POST" action="{{ url_for('delete_bus',id=bus.id) }}" style="display:inline;">
+          <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Delete this bus?');">Delete</button>
+      </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+</div>
+
+<br><br><br>
+<!--Footer-->
+<div class="container">
+     <footer class="py-3 my-4">
+         <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+             <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li> 
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">About</a></li> 
+         </ul>
+          <p class="text-center text-body-secondary">© 2025 Company, Inc</p>
+             </footer>
+ </div>
+
+<script>
+  function searchTable() {
+  let input = document.getElementById("searchInput");
+  let filter = input.value.toUpperCase();
+  let table = document.getElementById("update");
+  let tr = table.getElementsByTagName("tr");
+
+  for (let i = 1; i < tr.length; i++) { // start from 1 to skip header
+    let tdArray = tr[i].getElementsByTagName("td");
+    let matchFound = false;
+
+    for (let td of tdArray) {
+      if (td.innerText.toUpperCase().includes(filter)) {
+        matchFound = true;
+        break;
+      }
+    }
+
+    tr[i].style.display = matchFound ? "" : "none";
+  }
+}
+</script>
+
+
+ <script>
+  window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+  });
+</script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
